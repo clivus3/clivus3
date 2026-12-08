@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Do That！四人派對遊戲</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,"Microsoft JhengHei",sans-serif;
+ background:linear-gradient(135deg,#100d24,#25134b,#11152e);
+ color:white;display:flex;justify-content:center;
+ align-items:center;padding:24px
+}
+main{width:100%;max-width:650px}
+header{text-align:center;margin-bottom:30px}
+h1{font-size:clamp(32px,7vw,54px);color:#ffd45c;margin:10px}
+h2{color:#d8caff}
+p{color:#c9c3dc;line-height:1.7}
+.card{
+ background:#211b3d;border:1px solid #51417d;
+ border-radius:20px;padding:24px;margin:16px 0
+}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border:1px solid #66568f;border-radius:10px;
+ background:#151129;color:white;font-size:16px
+}
+button{
+ width:100%;padding:15px;margin-top:10px;
+ border:0;border-radius:12px;font-size:16px;
+ font-weight:bold;cursor:pointer
+}
+.primary{background:#ffd45c;color:#21152e}
+.secondary{background:#6650a5;color:white}
+button:hover{filter:brightness(1.1)}
+.status{color:#ffd45c;text-align:center;min-height:28px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.player{background:#30264f;padding:15px;border-radius:10px}
+footer{text-align:center;color:#9991b6;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div style="font-size:42px">🎲 😈 🎮</div>
+ <h1>DON'T DO THAT!</h1>
+ <h2>四人混合挑戰賽</h2>
+ <p>搞笑 × 陷阱 × 反應力<br>你能忍住不犯規嗎？</p>
+</header>
+
+<section class="card">
+ <h2>🏠 建立遊戲房間</h2>
+ <input id="hostName" placeholder="輸入你的名字">
+ <button class="primary" onclick="createRoom()">建立房間</button>
+ <div id="roomResult" class="status"></div>
+</section>
+
+<section class="card">
+ <h2>🔑 加入朋友的房間</h2>
+ <input id="guestName" placeholder="輸入你的名字">
+ <input id="roomCode" placeholder="輸入房間代碼">
+ <button class="secondary" onclick="joinRoom()">加入房間</button>
+ <div id="joinResult" class="status"></div>
+</section>
+
+<section class="card">
+ <h2>🎯 遊戲規則</h2>
+ <div class="players">
+  <div class="player">😂 搞笑指令</div>
+  <div class="player">😈 陷阱指令</div>
+  <div class="player">⏱️ 限時挑戰</div>
+  <div class="player">🏆 積分排行榜</div>
+ </div>
+ <p>最多 4 位玩家。成功忍住不犯規就能獲得勝利！</p>
+</section>
+
+<footer>DON'T DO THAT! · PARTY GAME</footer>
+</main>
+
+<script>
+function createRoom(){
+ const name=document.getElementById('hostName').value.trim();
+ if(!name){alert('請先輸入你的名字！');return;}
+ const code=String(Math.floor(1000+Math.random()*9000));
+ document.getElementById('roomResult').textContent=
+ '房間代碼：'+code+'（目前為介面預覽，尚未連接多人伺服器）';
+}
+function joinRoom(){
+ const name=document.getElementById('guestName').value.trim();
+ const code=document.getElementById('roomCode').value.trim();
+ if(!name||!code){alert('請輸入名字和房間代碼！');return;}
+ document.getElementById('joinResult').textContent=
+ '已收到加入請求！下一步將設定真正的多人連線。';
+}
+</script>
+</body>
+</html>
